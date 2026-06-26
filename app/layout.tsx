@@ -1,22 +1,25 @@
 import type { Metadata } from "next";
-import { Inter, Source_Serif_4 } from "next/font/google";
+import { JetBrains_Mono, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-sans",
+const jetbrains = JetBrains_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
   display: "swap",
+  weight: ["400", "500", "700"],
 });
 
 const sourceSerif = Source_Serif_4({
   variable: "--font-serif",
   subsets: ["latin"],
   display: "swap",
+  weight: ["400", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "Ghostflag",
-  description: "A heuristic ghost-job detector for suspicious job postings.",
+  title: "Ghostflag — A heuristic autopsy of job postings",
+  description:
+    "Paste a job description. Ghostflag pulls it apart and tells you what it found. Heuristic, not authoritative.",
 };
 
 export default function RootLayout({
@@ -26,7 +29,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${sourceSerif.variable} font-sans`}>
+      <body
+        className={`${jetbrains.variable} ${sourceSerif.variable} font-serif`}
+      >
         {children}
       </body>
     </html>

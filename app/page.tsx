@@ -1,30 +1,50 @@
 import { AnalyzeForm } from "@/components/AnalyzeForm";
 
 export default function Home() {
+  // Generate a pseudo-random case number client-side would be ideal but
+  // we want it visible at first paint. Use date-derived seed.
+  const caseSeed = Math.floor(Date.now() / 1000) % 99999;
+
   return (
-    <main className="min-h-screen bg-[#faf8f3]">
-      <div className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-5 py-8 sm:px-8 lg:px-10">
-        <header className="mb-8 border-b border-black/15 pb-8">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-[#c43d3d]">
-            Ghostflag
-          </p>
-          <h1 className="max-w-4xl font-serif text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
-            Is this job posting real?
-          </h1>
-          <p className="mt-5 max-w-2xl text-xl leading-8 text-black/72">
-            Paste the job description below. We&apos;ll tell you how much it stinks.
-          </p>
-        </header>
+    <main className="min-h-screen px-6 sm:px-10 py-10 sm:py-16 max-w-6xl mx-auto">
+      {/* Masthead */}
+      <header className="mb-12 sm:mb-16">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+          <div>
+            <div className="font-mono text-[10px] tracking-[0.28em] text-[var(--ink-muted)] uppercase mb-3">
+              Investigative Tool · Established 2026
+            </div>
+            <h1 className="font-serif text-[64px] sm:text-[88px] leading-[0.9] tracking-[-0.03em] font-semibold text-[var(--ink)]">
+              GHOST<span className="italic font-normal">flag</span>
+            </h1>
+            <p className="font-serif italic text-xl sm:text-2xl text-[var(--ink-soft)] mt-3 max-w-xl">
+              A heuristic autopsy of job postings.
+            </p>
+          </div>
+          <div className="font-mono text-[10px] tracking-[0.18em] uppercase text-right text-[var(--ink-muted)] shrink-0">
+            <div>Case № {String(caseSeed).padStart(5, "0")}</div>
+            <div className="mt-1">
+              Status: <span className="text-[var(--stamp)]">●</span> Awaiting Subject
+            </div>
+            <div className="mt-1">Filed: {new Date().toISOString().slice(0, 10)}</div>
+          </div>
+        </div>
+        <hr className="doc-rule mt-10" />
+        <p className="font-serif text-[15px] leading-relaxed text-[var(--ink-soft)] max-w-3xl mt-2">
+          Paste a job description below. We will weigh it against patterns
+          documented in confirmed ghost listings, recruiting spam, and
+          template repost networks. The output is a status, a score, and an
+          itemized evidence list. <span className="italic">Heuristic, not authoritative.</span>
+        </p>
+      </header>
 
-        <AnalyzeForm />
+      <AnalyzeForm />
 
-        <footer className="mt-auto pt-10">
-          <p className="border-t border-black/15 pt-5 text-sm leading-6 text-black/60">
-            Heuristic, not authoritative. Ghostflag uses local pattern matching and scoring only;
-            it does not verify employers, scrape job boards, or replace your own judgment.
-          </p>
-        </footer>
-      </div>
+      <hr className="doc-rule mt-20 mb-6" />
+
+      <footer className="font-mono text-[10px] tracking-[0.16em] uppercase text-[var(--ink-muted)] text-center">
+        Evidence weighs · Not legal advice · Case closed when you stop reading
+      </footer>
     </main>
   );
 }
